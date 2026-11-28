@@ -11,6 +11,7 @@ PLAY X 앱들이 같이 쓰는 음성 합성(TTS) 모델 파일 보관소입니�
 | supertonic-3 | 약 105MB | **쓰지 마세요.** 소리를 만드는 부분(보코더)까지 압축해서 목소리가 깨져 들립니다. (삭제 예정) |
 | **ravi-ko-v2** | 약 19MB | 라비(레이븐볼트) 한국어 작은 목소리 — PLAY X 가 직접 학습. 아래 설명 참고. |
 | v1 | 작음 | 처음 올린 목소리 파일. 이미 나간 앱이 쓸 수 있어 남겨 둡니다. |
+| **ravi-tiny-ko-v2** | 약 19MB | **라비 작은 목소리(한국어).** PLAY X 가 직접 학습한 모델. 아래 설명 참고. |
 
 ## supertonic-3-v2
 
@@ -30,9 +31,31 @@ PLAY X 앱들이 같이 쓰는 음성 합성(TTS) 모델 파일 보관소입니�
 - 출처: 기반 체크포인트 데이터 LibriTTS-R (CC BY 4.0), 학습용 음성 Qwen3-TTS (Alibaba Qwen, Apache-2.0). 「AI 음성」 표시와 함께 적습니다.
   (위 `LICENSE`(OpenRAIL-M)는 Supertonic 3 파일에 대한 것입니다.)
 
+## ravi-tiny-ko-v2 — 라비 작은 목소리 (한국어)
+
+Supertonic 과 **다른 모델**입니다. PLAY X 가 직접 학습한 초소형 기기 안 TTS(Piper/VITS 구조, int8 18.8MB)로, 라비 한 목소리만 냅니다.
+레이븐볼트 데스크탑 0.9.56+, 웹앱(11-28), 안드로이드(다음 판)가 이미 씁니다. PLAY X 앱도 이 릴리스를 받아 쓰면 됩니다.
+
+| 파일 | 내용 |
+|---|---|
+| `ravi-ko-v2.int8.onnx` | 모델 (sha256 `6fc3c307…`) |
+| `ravi-ko-v2.onnx.json` | 표본율·음소 id 등 설정 |
+| `ravi-ko-v2.phonemes.json` | 음소 표 |
+| `ravi-ko-g2p.ts` | 한글 → 음소 id 변환기 (TypeScript, 의존성 없음 · espeak 안 씀) |
+| `ravi-ko-g2p-fixture.json` | 변환기 정답 시험 자료 — 옮겨 쓸 때 이걸로 0차이 확인 |
+| `SHA256SUMS` | 지문 |
+
+- 받는 주소: `https://github.com/PLAYX1/playx-tts/releases/download/ravi-tiny-ko-v2/<파일 이름>`
+- 실행: onnxruntime(웹은 onnxruntime-web WASM, 안드로이드는 onnxruntime-android). 입력 = 음소 id, 출력 = PCM. 문장당 0.5~0.8초(크롬 1스레드).
+- 학습: 선생 **Qwen3-TTS 12Hz VoiceDesign/Base (Apache-2.0)** 로 글 설명만으로 만든 라비 목소리 → 합성 6,651문장 → 기반 체크포인트 `rhasspy/piper-checkpoints/_base_model`(**LibriTTS-R, CC BY 4.0**)에서 이어 학습(Kaggle, step 97000).
+  ElevenLabs·Higgsfield 음성은 학습에 쓰지 않았습니다(약관상 금지).
+- 출처 표시: 앱에 「AI 음성 · 라비 목소리 PLAY X 학습 · LibriTTS-R (CC BY 4.0)」.
+- 이 모델의 재배포·다른 용도 사용 조건은 PLAY X 가 따로 정할 때까지 **PLAY X·레이븐볼트 앱 전용**입니다. (아래 OpenRAIL-M `LICENSE` 는 Supertonic 파일에만 해당)
+- 모델을 바꿀 때는 새 릴리스(`ravi-tiny-ko-v3`)로 올리고 옛 것은 지우지 않습니다 — 이미 나간 앱이 지문으로 받습니다.
+
 ## 라이선스
 
-OpenRAIL-M — `LICENSE` 파일을 그대로 두었습니다. 사용 제한과 출처 표시를 이어받습니다.
+Supertonic 릴리스: OpenRAIL-M — `LICENSE` 파일을 그대로 두었습니다. 사용 제한과 출처 표시를 이어받습니다.
 이 모델로 만든 소리를 앱에서 보여 줄 때는 「AI 음성」 표시와 출처(Supertonic 3 · Supertone)를 함께 적습니다.
 
 ## 캐릭터 목소리 설정 (presets/)
